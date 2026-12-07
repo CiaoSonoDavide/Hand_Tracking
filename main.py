@@ -54,7 +54,7 @@ def main():
                             (x, y - 10),
                             cv2.FONT_HERSHEY_SIMPLEX,
                             0.5,
-                            (0, 0, 0),
+                            (255, 255, 255),
                             1
                         )
 
@@ -67,7 +67,9 @@ def main():
 
             cv2.imshow("Image", img)
 
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            key = cv2.waitKey(1) & 0xFF
+            window_open = cv2.getWindowProperty("Image", cv2.WND_PROP_VISIBLE) >= 1
+            if key in (ord("q"), 27) or not window_open:
                 break
 
     cap.release()
