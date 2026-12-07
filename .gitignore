@@ -1,0 +1,19 @@
+# --- IDE & SYSTEM ---
+# Configurazioni dei principali editor (PyCharm, VS Code)
+.idea/
+.vscode/
+
+# Cache di Python
+__pycache__/
+*.py[cod]
+
+# --- PYTHON & ENV ---
+# Esclude l'ambiente virtuale (va installato da requirements.txt)
+.venv/
+venv/
+env/
+
+# --- SECURITY ---
+# Esclude file contenenti segreti o chiavi API
+.env
+.python-version
