@@ -51,20 +51,57 @@ def main():
                     y2 = min(h - 1, max(ys) + margin)
 
                     cv2.rectangle(img, (x1, y1), (x2, y2), color, 2)
+
+                    text = handedness
+                    font = cv2.FONT_HERSHEY_SIMPLEX
+                    scale = 0.7
+                    thickness = 1
+
+                    (text_w, text_h), baseline = cv2.getTextSize(
+                        text, font, scale, thickness
+                    )
+                    cv2.rectangle(
+                        img,
+                        (x1, max(0, y1 - text_h - baseline - 8)),
+                        (x1 + text_w + 8, y1 - 4),
+                        DARK,
+                        cv2.FILLED
+                    )
                     cv2.putText(
                         img,
-                        handedness,
-                        (x1, max(25, y1 - 10)),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.7,
+                        text,
+                        (x1+ 4, y1 - baseline - 4),
+                        font,
+                        scale,
                         color,
-                        1
+                        thickness
+                    )
+
+                    point_style = mp_draw.DrawingSpec(
+                        color = DARK,
+                        thickness = -1
                     )
 
                     mp_draw.draw_landmarks(
                         img,
                         hand_landmarks,
-                        mp_hands.HAND_CONNECTIONS
+                        mp_hands.HAND_CONNECTIONS,
+                        landmark_drawing_spec = point_style,
+                        connection_drawing_spec = mp_draw.DrawingSpec(
+                            color = DARK,
+                            thickness = 3
+                        )
+                    )
+
+                    mp_draw.draw_landmarks(
+                        img,
+                        hand_landmarks,
+                        mp_hands.HAND_CONNECTIONS,
+                        landmark_drawing_spec=point_style,
+                        connection_drawing_spec=mp_draw.DrawingSpec(
+                            color = color,
+                            thickness = 2
+                        )
                     )
 
                     finger_tips = {
