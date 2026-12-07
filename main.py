@@ -2,6 +2,8 @@ import cv2
 import mediapipe as mp
 import time
 
+MINT, VIOLET, WHITE, DARK = (185, 255, 65), (255, 160, 210), (245, 247, 250), (25, 20, 18)
+
 mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
 
@@ -32,11 +34,38 @@ def main():
             results = hands.process(rgb)
 
             if results.multi_hand_landmarks:
-                for hand_landmarks in results.multi_hand_landmarks:
-                    mp_draw.draw_landmarks(img,
-                                           hand_landmarks,
-                                           mp_hands.HAND_CONNECTIONS
-                                           )
+                for hand_landmarks, hand_info in zip(
+                    results.multi_hand_landmarks,
+                    results.multi_handedness
+                ):
+                    handedness = hand_info.classification[0].label
+                    color = MINT if handedness == "Left" else VIOLET
+
+                    xs = [int(point.x * w) for point in hand_landmarks.landmark]
+                    ys = [int(point.y * h) for point in hand_landmarks.landmark]
+
+                    margin = 40
+                    x1 = max(0, min(xs) - margin)
+                    y1 = max(0, min(ys) - margin)
+                    x2 = min(w - 1, max(xs) + margin)
+                    y2 = min(h - 1, max(ys) + margin)
+
+                    cv2.rectangle(img, (x1, y1), (x2, y2), color, 2)
+                    cv2.putText(
+                        img,
+                        handedness,
+                        (x1, max(25, y1 - 10)),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.7,
+                        color,
+                        1
+                    )
+
+                    mp_draw.draw_landmarks(
+                        img,
+                        hand_landmarks,
+                        mp_hands.HAND_CONNECTIONS
+                    )
 
                     finger_tips = {
                         "Thumb": hand_landmarks.landmark[4],
@@ -54,14 +83,14 @@ def main():
                             (x, y - 10),
                             cv2.FONT_HERSHEY_SIMPLEX,
                             0.5,
-                            (255, 255, 255),
+                            WHITE,
                             1
                         )
 
                         cv2.circle(img,
                                    (x, y),
                                    5,
-                                   (255, 0, 0),
+                                   color,
                                    -1
                                    )
 
