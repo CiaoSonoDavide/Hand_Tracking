@@ -38,6 +38,26 @@ def main():
                                            mp_hands.HAND_CONNECTIONS
                                            )
 
+                    finger_tips = {
+                        "Thumb": hand_landmarks.landmark[4],
+                        "Index": hand_landmarks.landmark[8],
+                        "Middle": hand_landmarks.landmark[12],
+                        "Ring": hand_landmarks.landmark[16],
+                        "Pinky": hand_landmarks.landmark[20]
+                    }
+
+                    for name, landmark in finger_tips.items():
+                        x, y = int(landmark.x * w), int(landmark.y * h)
+                        cv2.putText(
+                            img,
+                            name,
+                            (x, y - 10),
+                            cv2.FONT_HERSHEY_SIMPLEX,
+                            0.5,
+                            (0, 0, 0),
+                            1
+                        )
+
             cv2.imshow("Image", img)
 
             if cv2.waitKey(1) & 0xFF == ord('q'):
